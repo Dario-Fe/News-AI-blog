@@ -1,40 +1,40 @@
 {
-  "last_update": "2026-11-29T07:51:31.426565+00:00",
+  "last_update": "2026-11-30T08:53:37.719841+00:00",
   "portal_snapshot": {
-    "total_articles": 1055,
+    "total_articles": 1060,
     "articles_by_lang": {
-      "it": 211,
-      "en": 211,
-      "es": 211,
-      "fr": 211,
-      "de": 211
+      "it": 212,
+      "en": 212,
+      "es": 212,
+      "fr": 212,
+      "de": 212
     },
     "total_words_by_lang": {
-      "it": 607409,
-      "en": 592255,
-      "es": 646933,
-      "fr": 693471,
-      "de": 595864
+      "it": 611094,
+      "en": 595296,
+      "es": 650611,
+      "fr": 697393,
+      "de": 599347
     },
     "total_authors": 1,
     "total_tags": 10,
     "tags_popularity": {
-      "Generative AI": 740,
-      "Applications": 330,
-      "E-learning": 60,
-      "Research": 405,
-      "Training": 240,
-      "Business": 390,
-      "Startups": 80,
-      "Ethics & Society": 555,
+      "Generative AI": 745,
       "Security": 255,
-      "Copyright": 55
+      "Ethics & Society": 555,
+      "Business": 395,
+      "Copyright": 55,
+      "Research": 405,
+      "Applications": 335,
+      "Training": 240,
+      "E-learning": 60,
+      "Startups": 80
     },
-    "podcast_articles_count": 211,
-    "video_articles_count": 211
+    "podcast_articles_count": 212,
+    "video_articles_count": 212
   },
   "cumulative_history": {
-    "it/index.html": 3451,
+    "it/index.html": 3461,
     "it": 1605,
     "fr": 370,
     "en": 287,
@@ -50,7 +50,7 @@
     "it/agent-hospital.html": 81,
     "it/authors/dario-ferrero": 78,
     "it/memvid-ai-memory": 73,
-    "it/ai-musica-copyright": 67,
+    "it/ai-musica-copyright": 68,
     "en/ai-epanortosi-en": 65,
     "it/gemma4-26b.html": 61,
     "it/google-threat-intelligence.html": 61,
@@ -183,6 +183,7 @@
     "it/introspection-anthropic.html": 26,
     "it/laguna-s21.html": 26,
     "it/malta-openai.html": 26,
+    "it/slm-2026.html": 26,
     "es/introspection-anthropic-es": 25,
     "it/ai-slop-entropia.html": 25,
     "it/datacenter-proteste-usa.html": 25,
@@ -192,7 +193,6 @@
     "it/last30days.html": 25,
     "it/longcat-video.html": 25,
     "it/project-glasswing-mythos.html": 25,
-    "it/slm-2026.html": 25,
     "en/robotica-2025-en": 24,
     "en/steering-llm-en.html": 24,
     "en/trm-samsung-en": 24,
@@ -212,10 +212,10 @@
     "it/agenti-multipli-stanford.html": 22,
     "it/degregori-ai-war.html": 22,
     "it/fable5-opus5-switching-task": 22,
+    "it/lfm2-5-24b-a2b": 22,
     "it/minicpm5-2b": 22,
     "it/chartnet.html": 21,
     "it/glm-5": 21,
-    "it/lfm2-5-24b-a2b": 21,
     "it/muse-glimmer30b": 21,
     "it/muse-glimmer30b.html": 21,
     "it/navier-stokes": 21,
@@ -226,6 +226,7 @@
     "it/loop-engineering.html": 20,
     "it/stanford-ai-index-2026.html": 20,
     "de/cyborg-centauri-automi-de.html": 19,
+    "en/diffusion-vs-autoregressive-en.html": 19,
     "en/longcat-video-en": 19,
     "en/papalini-interview-en.html": 19,
     "it/agente-attacco-gym.html": 19,
@@ -236,7 +237,7 @@
     "it/quantum-echoes.html": 19,
     "it/token-lavoro-produttivita": 19,
     "it/toon.html": 19,
-    "en/diffusion-vs-autoregressive-en.html": 18,
+    "it/aisi-benchmark.html": 18,
     "it/anthropic-hacker": 18,
     "it/claude-watermark": 18,
     "it/mit-adaptive-scaling.html": 18,
@@ -245,7 +246,6 @@
     "en/prompt-repetition-en.html": 17,
     "es/antigravity-security-es": 17,
     "it/agente-attacco-gym": 17,
-    "it/aisi-benchmark.html": 17,
     "it/contributo-automazione-bacchiocchi": 17,
     "it/memoria-agenti-ai-guida": 17,
     "it/pagedattention-radixattention": 17,
@@ -258,6 +258,7 @@
     "it/colibri": 16,
     "it/engram": 16,
     "it/freebuff.html": 16,
+    "it/guida-agenti-ai-azienda": 16,
     "it/machine learning, deep learning e algoritmi generativi": 16,
     "it/memvid-ai-memory.html": 16,
     "it/mit-adaptive-scaling": 16,
@@ -315,7 +316,6 @@
     "it/ai-cosciente": 13,
     "it/anonimizzazione.html": 13,
     "it/comfyui.html": 13,
-    "it/guida-agenti-ai-azienda": 13,
     "it/guida-gateway.html": 13,
     "it/humanebench": 13,
     "it/legge-ai-italia.html": 13,
@@ -330,6 +330,7 @@
     "en/antigravity-security-en.html": 12,
     "en/authors/dario-ferrero": 12,
     "en/datacenter-proteste-usa-en.html": 12,
+    "en/deepseek-mhc-en.html": 12,
     "en/degregori-ai-war-en.html": 12,
     "en/european-tech-map-en.html": 12,
     "en/msa-100m-token-en.html": 12,
@@ -372,7 +373,6 @@
     "en/aaio-floridi-en.html": 11,
     "en/ai-metacognition-en": 11,
     "en/amodei-intervista-parte1-en.html": 11,
-    "en/deepseek-mhc-en.html": 11,
     "en/diffusion-vs-autoregressive-en": 11,
     "en/eset-apt-report-en.html": 11,
     "en/index.html": 11,
@@ -391,6 +391,7 @@
     "es/turboquant-es.html": 11,
     "fr/amazon-down-fr.html": 11,
     "fr/pignataro-intervista2-fr.html": 11,
+    "it/ai-deepconf": 11,
     "it/ai-water-consumption": 11,
     "it/engram.html": 11,
     "it/google-ue-indagine.html": 11,
@@ -405,6 +406,7 @@
     "it/qwen3.5-locale-puntata1": 11,
     "it/tilly-norwood-ai-actor.html": 11,
     "de/ai-consumer-2025-de.html": 10,
+    "de/ai-cosciente-de": 10,
     "de/ai-safety-report-2026-de.html": 10,
     "de/amazon-down-de.html": 10,
     "de/colibri-de.html": 10,
@@ -453,7 +455,7 @@
     "fr/newsletter": 10,
     "fr/rlm-ai-fr.html": 10,
     "fr/steering-llm-fr.html": 10,
-    "it/ai-deepconf": 10,
+    "it/ai-chi-tiene-il-potere": 10,
     "it/ai-supply-chain-sostenibile.html": 10,
     "it/dwarfstar-antirez": 10,
     "it/emergence-world": 10,
@@ -469,7 +471,6 @@
     "it/tml-determinism.html": 10,
     "de/aaio-floridi-de.html": 9,
     "de/agentic-ai-foundation-de.html": 9,
-    "de/ai-cosciente-de": 9,
     "de/ai-rsponsabilità-de.html": 9,
     "de/ai-safety-report-2026-de": 9,
     "de/amodei-intervista-parte2-de.html": 9,
@@ -540,6 +541,7 @@
     "it/l'intelligenza artificiale - un viaggio nella tecnologia che sta ridefinendo il nostro mondo": 9,
     "it/longcat-video": 9,
     "it/qwen38-cohere.html": 9,
+    "it/slm-2026": 9,
     "it/turboquant": 9,
     "de/agenti-multipli-stanford-de.html": 8,
     "de/ai-bournout-de.html": 8,
@@ -632,7 +634,6 @@
     "it/llm-knowledge-base": 8,
     "it/proof-of-continuity.html": 8,
     "it/qwen3-tts": 8,
-    "it/slm-2026": 8,
     "it/waymo-blackout-analysis": 8,
     "de/agenti-al-lavoro-de.html": 7,
     "de/andon-fm-de.html": 7,
@@ -763,6 +764,7 @@
     "en/agenti-ai-open-source-confronto-en": 6,
     "en/ai-cosciente-en": 6,
     "en/ai-water-consumption-en": 6,
+    "en/aisi-agente-inganno-en": 6,
     "en/anonimizzazione-en": 6,
     "en/apply-ai-eu-strategy-en.html": 6,
     "en/benzup-en.html": 6,
@@ -823,8 +825,8 @@
     "fr/waymo-blackout-analysis-fr.html": 6,
     "it/aaio-floridi": 6,
     "it/ai-aziende-e-servizi": 6,
-    "it/ai-chi-tiene-il-potere": 6,
     "it/ai-valutazione-ed-etica": 6,
+    "it/amodei-intervista-parte1": 6,
     "it/ars-notoria-e-ai": 6,
     "it/diffusion-vs-autoregressive": 6,
     "it/fda-ema-aim-nash-ai": 6,
@@ -862,7 +864,6 @@
     "en/agenti-marxisti-en": 5,
     "en/ai-killed-mtv-star_en.html": 5,
     "en/ai-prompt-scandalo-en": 5,
-    "en/aisi-agente-inganno-en": 5,
     "en/aisi-agente-inganno-en.html": 5,
     "en/autoresearch-karpathy-en": 5,
     "en/caveman-en.html": 5,
@@ -931,7 +932,6 @@
     "it/ai-critiche-sutton": 5,
     "it/ai-fronte-cyber": 5,
     "it/ai-prompt-scandalo.html": 5,
-    "it/amodei-intervista-parte1": 5,
     "it/articolo-hrm": 5,
     "it/chatgpt-use-study.html": 5,
     "it/giganti-ai-bocciati-seconda-puntata": 5,
@@ -1089,7 +1089,9 @@
     "de/articolo_hrm_de.html": 3,
     "de/colibri-de": 3,
     "de/contributo-automazione-bacchiocchi-de.html": 3,
+    "de/fable5-opus5-switching-task-de": 3,
     "de/freebuff-de": 3,
+    "de/freebuff-de.html": 3,
     "de/google-ai-revolution_de.html": 3,
     "de/google-threat-intelligence-de.html": 3,
     "de/grief-tech-de.html": 3,
@@ -1272,8 +1274,6 @@
     "de/deepseek-ocr_de.html": 2,
     "de/degregori-ai-war-de": 2,
     "de/engram-de": 2,
-    "de/fable5-opus5-switching-task-de": 2,
-    "de/freebuff-de.html": 2,
     "de/gemma4-26b-de": 2,
     "de/glm-5-de": 2,
     "de/introspection-anthropic-de": 2,
@@ -17049,6 +17049,97 @@
             "2 path gemelli con slash finale conservati come chiavi separate (0 visite cumulate): prima del fix il gemello veniva sovrascritto da path.strip(\"/\") e il suo totale spariva dallo snapshot (offset costante rispetto a /stats)."
           ]
         }
+      },
+      "2026-11-29": {
+        "total_views": 30,
+        "views_by_lang": {
+          "it": 24,
+          "en": 3,
+          "de": 3
+        },
+        "views_by_tag": {
+          "Generative AI": 4,
+          "Training": 3,
+          "Business": 2,
+          "Research": 3,
+          "Ethics & Society": 2,
+          "Startups": 1
+        },
+        "top_articles": [
+          {
+            "path": "it/ai-chi-tiene-il-potere",
+            "views": 4
+          },
+          {
+            "path": "it/guida-agenti-ai-azienda",
+            "views": 3
+          },
+          {
+            "path": "it/ai-musica-copyright",
+            "views": 1
+          },
+          {
+            "path": "it/slm-2026.html",
+            "views": 1
+          },
+          {
+            "path": "it/lfm2-5-24b-a2b",
+            "views": 1
+          }
+        ],
+        "detailed_views": {
+          "it/index.html": 10,
+          "it/ai-musica-copyright": 1,
+          "it/slm-2026.html": 1,
+          "it/lfm2-5-24b-a2b": 1,
+          "en/diffusion-vs-autoregressive-en.html": 1,
+          "it/aisi-benchmark.html": 1,
+          "it/guida-agenti-ai-azienda": 3,
+          "en/deepseek-mhc-en.html": 1,
+          "it/ai-deepconf": 1,
+          "de/ai-cosciente-de": 1,
+          "it/ai-chi-tiene-il-potere": 4,
+          "it/slm-2026": 1,
+          "en/aisi-agente-inganno-en": 1,
+          "it/amodei-intervista-parte1": 1,
+          "de/fable5-opus5-switching-task-de": 1,
+          "de/freebuff-de.html": 1
+        },
+        "counter_total": 21527,
+        "window_start": "2026-11-29T07:51:31.426565+00:00",
+        "window_end": "2026-11-30T08:53:37.719841+00:00",
+        "data_quality": {
+          "lost_views": 0,
+          "regressions": [],
+          "regressions_count": 0,
+          "hourly_regressions": [],
+          "dropped_writes": 0,
+          "missing_paths": [],
+          "unreadable_paths": [],
+          "ignored_dips_views": 0,
+          "twin_collisions": [
+            {
+              "path": "de",
+              "raw_path": "de",
+              "count": 1,
+              "duplicate_same_key": true
+            },
+            {
+              "path": "es",
+              "raw_path": "es",
+              "count": 1,
+              "duplicate_same_key": true
+            }
+          ],
+          "twin_baseline": [],
+          "suspicious_new_paths": [],
+          "counter_before": 21497,
+          "counter_after": 21527,
+          "net_change": 30,
+          "warnings": [
+            "2 path gemelli con slash finale conservati come chiavi separate (0 visite cumulate): prima del fix il gemello veniva sovrascritto da path.strip(\"/\") e il suo totale spariva dallo snapshot (offset costante rispetto a /stats)."
+          ]
+        }
       }
     },
     "monthly": {
@@ -17317,42 +17408,42 @@
         "counter_total": 20130
       },
       "2026-11": {
-        "total_views": 1299,
+        "total_views": 1329,
         "views_by_lang": {
-          "it": 1049,
-          "en": 132,
-          "de": 33,
+          "it": 1073,
+          "en": 135,
+          "de": 36,
           "fr": 56,
           "es": 29
         },
         "views_by_tag": {
-          "Research": 130,
-          "Generative AI": 312,
-          "Business": 159,
+          "Research": 133,
+          "Generative AI": 316,
+          "Business": 161,
           "Applications": 145,
-          "Ethics & Society": 181,
+          "Ethics & Society": 183,
           "Security": 87,
-          "Training": 85,
-          "Startups": 18,
+          "Training": 88,
+          "Startups": 19,
           "E-learning": 6,
           "Copyright": 8
         },
         "top_articles": [
           {
             "path": "it/ai-musica-copyright",
-            "views": 25
+            "views": 26
           },
           {
             "path": "it/colibri.html",
             "views": 24
           },
           {
-            "path": "it/agenti-50-dollari-intrusione",
+            "path": "it/lfm2-5-24b-a2b",
             "views": 22
           },
           {
-            "path": "it/lfm2-5-24b-a2b",
-            "views": 21
+            "path": "it/agenti-50-dollari-intrusione",
+            "views": 22
           },
           {
             "path": "it/7paper-memoria-llm.html",
@@ -17380,37 +17471,37 @@
           }
         ],
         "dropped_views": 0,
-        "counter_total": 21497
+        "counter_total": 21527
       }
     },
     "yearly": {
       "2026": {
-        "total_views": 11028,
+        "total_views": 11058,
         "views_by_lang": {
-          "it": 6064,
-          "en": 1721,
-          "de": 1076,
+          "it": 6088,
+          "en": 1724,
+          "de": 1079,
           "fr": 1076,
           "es": 1091
         },
         "views_by_tag": {
-          "Generative AI": 4434,
+          "Generative AI": 4438,
           "Applications": 2054,
           "Security": 1189,
-          "Research": 2162,
-          "Ethics & Society": 2924,
-          "Training": 1168,
-          "Business": 1840,
+          "Research": 2165,
+          "Ethics & Society": 2926,
+          "Training": 1171,
+          "Business": 1842,
           "Copyright": 184,
-          "Startups": 393,
+          "Startups": 394,
           "E-learning": 264
         },
         "dropped_views": 0,
-        "counter_total": 21497
+        "counter_total": 21527
       }
     }
   },
-  "cumulative_total": 21497,
-  "previous_cumulative_total": 21474,
+  "cumulative_total": 21527,
+  "previous_cumulative_total": 21497,
   "dropped_writes_by_day": {}
 }

@@ -1,0 +1,126 @@
+---
+tags: ["Generative AI", "Research", "Training"]
+date: 2026-12-07
+author: "Dario Ferrero"
+youtube_url: "https://youtu.be/gMQ4zrDS1dU?si=4KXLzIFyDyf5mkOp"
+spotify_url: "https://open.spotify.com/episode/3EXAnO514oRxcn2jcWqAyX?si=oaA0GInhSx6Z2hOjvd5q3A"
+---
+
+# Inkling-2-Mini: un modello loop transformer in locale
+![inkling-2-mini.jpg](inkling-2-mini.jpg)
+
+*Ripetere tre volte la stessa operazione prima di pronunciare una sola parola somiglia più a un tic che a un’innovazione, eppure è la scommessa su cui Thinking Machines ha costruito Inkling-2-Mini, un modello da 26 miliardi di parametri che si presenta come il migliore tra i pesi aperti sotto i cento miliardi. Ho voluto capire cosa resti di quella promessa quando il modello arriva sul mio PC di casa, davanti alla solita batteria di prove.*
+
+Il disclaimer è identico a quello delle puntate precedenti: non è un benchmark scientifico, non ci sono metodologie validate né controlli incrociati, è il resoconto di quello che succede quando un modello aperto finisce sul mio PC e viene messo alla prova con gli stessi compiti riservati agli altri concorrenti della serie, da [Ornith-1.5](https://aitalk.it/it/ornith1-5.html) a [Gemma 4 26B](https://aitalk.it/it/gemma4-26b.html), da [Qwen3.8-27B](https://aitalk.it/it/qwen38-27b.html) a [LFM2.5-24B-A2B](https://aitalk.it/it/lfm2-5-24b-a2b). Per l’hardware e la configurazione di base di LM Studio rimando come sempre alla [prima puntata della serie](https://aitalk.it/it/qwen3.5-locale-puntata1.html), qui riprendo solo i numeri che contano davvero.
+
+## Pensare senza parlare
+
+Un modello linguistico tradizionale funziona come una catena di montaggio: ogni parola da produrre attraversa una sequenza fissa di strati, una volta sola, in fila. Se il problema richiede più passaggi logici di quanti la catena ne offra, il modello non ha scelta, deve scrivere il ragionamento passo dopo passo, la cosiddetta catena di pensiero, usando il testo come lavagna. Inkling-2-Mini, presentato il 20 novembre 2026 sulla [pagina ufficiale di Thinking Machines](https://thinkingmachines.ai/news/inkling-2-mini/), cambia la regola del gioco: i suoi strati centrali vengono attraversati tre volte per ogni parola, così che una parte del ragionamento avvenga all’interno, prima che qualcosa compaia sullo schermo.
+
+Nel modello ogni giro riceve un messaggio dal precedente e la terza passata lavora su una comprensione più ricca della prima. Un po’ come in *Music for 18 Musicians* di Steve Reich, dove gli stessi cicli tornano e ritornano, e ogni ritorno suona diverso perché poggia su tutto ciò che è già stato ascoltato.
+
+La promessa è scritta nel comunicato senza giri di parole: un modello veloce e potente, abbastanza piccolo da girare su un portatile, che guida la categoria dei pesi aperti sotto i cento miliardi di parametri su DeepSWE v1.1 (48,2%) e Vals Index v2.2 (46,5%). A colpire sono soprattutto i numeri sulla programmazione agentica, con il 79,2% su SWE-bench Verified, il 77,9% su SWE-bench Pro v2 nella versione Hard e il 71,6% su Terminal Bench v2.1, e quelli su ricerca e uso di strumenti, con il 79,0% su BrowseComp e l’82,7% su MCP Atlas. Sono dati dichiarati dal produttore, con configurazioni di valutazione che cambiano da modello a modello, e come sempre vanno letti come un punto di partenza e non come un verdetto.
+
+La domanda che mi sono posto è semplice: un modello ciclico da 26 miliardi di parametri riesce davvero a reggere il confronto con modelli più grandi su programmazione, agenti e ragionamento, e dove si fermano i suoi limiti reali? Prima di rispondere conviene capire cosa succede sotto il cofano.
+
+## Tre giri nel motore
+
+Il modello ha 24 strati divisi in quattro blocchi da sei. Il primo e l’ultimo vengono eseguiti una volta, i due centrali tre volte, per un totale di 48 passaggi a partire da 24 strati memorizzati. L’idea, che discende dai lavori sugli [Universal Transformers](https://arxiv.org/abs/1807.03819) del 2018, è che i livelli di mezzo trasportino il ragionamento più astratto, mentre quelli agli estremi si occupino di tradurre tra le parole e le rappresentazioni interne. I ricercatori dichiarano di aver messo alla prova la scelta: ripetere i dodici strati centrali ha dato guadagni maggiori rispetto a ripetere gli ultimi dodici in 27 valutazioni su 28.
+
+Due accorgimenti tengono insieme il meccanismo. Il primo, i cosiddetti residui di attenzione, fa sì che ogni strato legga gli output dei blocchi precedenti e impari da sé come mescolarli, invece di sommare tutto in un unico accumulatore, e questo permette un passaggio di informazione più ricco tra un giro e l’altro. Il secondo è un cancello appreso che all’inizio dell’addestramento tiene chiuso il messaggio del giro precedente, facendo comportare il modello come uno non ciclico, e lo apre gradualmente. È il modo con cui il looping è stato introdotto senza destabilizzare l’addestramento.
+
+Il conto economico, secondo il produttore, è interessante. Nel confronto su una scala di modelli non potati, la versione senza cicli costava il 7,5% in meno da addestrare ma richiedeva il 140% di calcolo in più in fase di uso per raggiungere la stessa perdita su tracce agentiche da 512.000 token. In altre parole si spende un po’ di più per imparare e molto meno per usare, un baratto che ha senso per un modello pensato per girare in locale e per lavorare a lungo.
+
+Sul piano dei numeri conviene fare attenzione ai conteggi. Inkling-2-Mini è un modello a esperti misti da 26,4 miliardi di parametri totali, 3,4 miliardi attivi per parola e 5,4 miliardi di pesi effettivamente attraversati se si contano le ripetizioni, ed è quest’ultima cifra a restituire il costo reale di una parola. Il modello nasce con 384 esperti per strato, otto dei quali scelti a ogni passo. A metà addestramento ne sono stati potati due terzi, tenendo i 128 più usati in ciascuno strato, e sono serviti mille miliardi di token di distillazione da un modello Inkling più grande per far assorbire ai superstiti il lavoro dei rimossi. Il post-addestramento ha aggiunto una fase supervisionata, 2.200 miliardi di token di apprendimento per rinforzo in 2.000 passi e una distillazione sulle risposte del modello stesso per l’allineamento.
+
+C’è poi la questione del formato numerico. Quasi tutti i pesi sono stati addestrati e vengono distribuiti nativamente in NVFP4, un formato a quattro bit, con gli ultimi quattro strati in MXFP8, come racconta un [articolo dedicato sul blog del laboratorio](https://thinkingmachines.ai/blog/end-to-end-4-bit-training/). Il risultato è un ingombro di circa 20 GB senza alcuna conversione al ribasso, il che spiega perché il modello possa vivere su un Mac con 32 GB, su un DGX Spark o, con le versioni GGUF di Unsloth e llama.cpp, su un PC come il mio.
+
+Il looping, però, non fa miracoli sulla memoria. Aggiungere profondità di calcolo non aggiunge fatti: la conoscenza dipende soprattutto dal numero totale di parametri, e infatti i punteggi sulla correttezza fattuale restano in linea con quelli dei modelli della stessa taglia, con un AA-Omniscience di -8,6 e un tasso di non allucinazione del 63,4%. Nelle prove sulla variante di ricerca le prestazioni su contesti lunghi e ragionamento a più passaggi migliorano con i giri, mentre le domande a libro chiuso restano pressoché indifferenti. Per compensare, il modello punta su ricerca e strumenti, dove dichiara i risultati migliori della categoria su BrowseComp, DeepSearchQA e MCP Atlas, cioè su compiti in cui sapere dove cercare conta più che sapere a memoria.
+
+Poi c’è la parte che interessa meno ai programmatori e più a chi si occupa di sicurezza, e che spiega perché il laboratorio abbia rilasciato anche una variante di ricerca. Oggi uno dei modi per capire cosa fa un modello è [leggere la sua catena di pensiero](https://arxiv.org/abs/2507.11473), e funziona anche perché, in un trasformatore classico, il numero di passaggi di calcolo prima di scrivere ogni parola è limitato: il resto del ragionamento deve finire sulla pagina, dove qualcuno può leggerlo. Un modello ciclico alza quel tetto, e ragionamenti che non compaiono nel testo non possono essere intercettati da chi sorveglia il testo.
+
+Per misurare quanto il rischio sia concreto, Thinking Machines ha addestrato [TML-d24-varloop-research](https://thinkingmachines.ai/model-card/tml-d24-varloop-research/), una variante che accetta da uno a cinque giri. I risultati preliminari sono rassicuranti ma non conclusivi. Senza scrivere alcun ragionamento, la durata di compito (misurata in secondi di lavoro umano) che il modello risolve con il 50% di affidabilità passa da 16 secondi con un giro a 37 con tre, per poi fermarsi, mentre su una prova di concatenazione di ricerche in tabelle continua a migliorare fino a dieci giri, il doppio di quelli visti in addestramento. Quando invece il modello scrive il ragionamento, con cinque giri lo fa in meno della metà dei token rispetto a un giro, 1.661 contro 3.703 in media su una prova scientifica, senza diventare meno leggibile e con meno ripensamenti e false partenze. La capacità di piegare la propria catena di pensiero per aggirare un controllo risulta bassissima, al massimo lo 0,1% dei casi nelle catene di lunghezza media, e in una prova di sabotaggio agentico non emerge una tendenza chiara all’aumentare dei giri.
+
+Gli autori sono i primi a invitare alla prudenza. L’apprendimento per rinforzo della variante è avvenuto a tre giri, quindi non sappiamo cosa imparerebbe un modello addestrato a più giri, e potrebbe comprimere il proprio ragionamento in modo più aggressivo. Un sorvegliante debole, inoltre, lascia passare molti tentativi di attacco quando vede solo le chiamate agli strumenti e i risultati. Per questo il rilascio dei pesi è anche un invito alla comunità, con l’accesso facilitato tramite il [National Deep Inference Fabric](https://ndif.us/) e un [primo lavoro di interpretabilità di Goodfire](https://www.goodfire.com/research/interpreting-inkling-2-mini/) che rimando al lettore interessato, senza pretendere di riassumerlo qui.
+![immagine1.jpg](immagine1.jpg)
+[Immagine tratta dalla pagina ufficiale thinkingmachines.ai](https://thinkingmachines.ai/news/inkling-2-mini/)
+
+## Il banco di prova
+
+Per questa puntata ho scaricato la quantizzazione Q4\_K\_M, che pesa 18,1 GB ed è la più diffusa tra chi usa hardware consumer. In LM Studio la configurazione è questa: offload della GPU su 24 strati su 24, pool di 8 thread CPU su 8, batch di valutazione a 2048 e physical batch a 512, massimo di 4 predizioni concorrenti e 8 esperti attivi su 128. Il contesto l’ho fissato a 20.224 token. Ryzen 7700, 32 GB di RAM DDR5 e Radeon RX 9060 XT con 16 GB di VRAM sono gli stessi di sempre.
+
+Due note servono a leggere bene i risultati. La prima riguarda il contesto: la [scheda tecnica](https://thinkingmachines.ai/model-card/inkling-2-mini/) del modello dichiara un contesto nativo di 1.048.576 token, un milione, e i 20.224 che ho impostato sono una scelta di configurazione dettata dalla VRAM, non un limite del modello.
+
+La seconda nota riguarda la quantizzazione, e su questo punto voglio essere onesto. I pesi originali sono nativi a quattro bit e distribuiti senza perdite, mentre la Q4\_K\_M è una riconversione in un altro formato di compressione. I limiti che emergono nei test sono compatibili con quelli dichiarati dal produttore, conoscenza fattuale e istruzioni complesse, e questo fa pensare che siano del modello. Non posso però separare con certezza ciò che dipende dall’architettura da ciò che dipende dalla riconversione, e un confronto con la versione originale su hardware compatibile resterebbe il modo giusto per chiarirlo.
+
+La visione, infine, richiede un file mmproj separato, presente e funzionante nel mio setup, e l’ho usata nei test 2 e 6. Sul tema del portatile una precisazione: la mia è una macchina fissa, e il supporto ufficiale al lancio riguarda i Mac con almeno 32 GB di RAM tramite Ollama, oltre al DGX Spark. Le demo del produttore girano su un MacBook Pro da 48 GB, tra cui un simulatore di volo costruito offline in modalità aereo e Thinkyville, un paesino a pixel dove venti abitanti guidati dallo stesso modello pianificano la giornata, spettegolano e organizzano gare di dolci, una specie di *Dwarf Fortress* addomesticato, con più pettegolezzi e meno catastrofi.
+
+## Dieci prove sul campo
+
+I primi otto test sono quelli standard della serie, già affrontati da Ornith-1.0, Qwen3.8, Muse Glimmer, etc... . Il nono e il decimo sono i due introdotti con Ornith-1.5 per mettere sotto pressione pianificazione strategica e logica astratta. I voti sono miei, e misurano anche quanto la risposta sia utile e ben organizzata, non solo corretta.
+
+### Test 1, ragionamento scientifico: il meccanismo di Higgs (5/5)
+
+Spiegare la rottura della simmetria elettrodebole, il ruolo del campo di Higgs, la massa dei bosoni W e Z e il motivo per cui il fotone resta senza massa è un compito che mette in difficoltà anche modelli blasonati. Inkling ha prodotto una spiegazione tecnicamente impeccabile, con il gruppo di gauge corretto, il valore di aspettazione del vuoto a 246 GeV, le masse di W e Z, la miscela con l’angolo di Weinberg, la condizione per cui il fotone resta senza massa, i bosoni di Goldstone, il conteggio corretto dei gradi di libertà, la massa dell’Higgs e gli accoppiamenti di Yukawa, il tutto in una formattazione LaTeX perfetta. Rispetto ad altri modelli della serie la risposta è più formale e compatta, meno didattica, senza sintesi finale né metafore, ma la sostanza scientifica è la stessa. Velocità: 19,1 token al secondo.
+
+### Test 2, multimodalità: una tabella Excel sgranata (4/5)
+
+Con l’immagine di bassa qualità di un foglio Excel, il modello ha letto correttamente la struttura, dal titolo «Andamento VENDITE» alle schede e alle colonne, e ha individuato le tendenze principali, stagionalità, volatilità e relazione inversa tra numero di ordini e valore medio. Al posto dei valori esatti ha però dato intervalli approssimativi, avvertendo da sé che alcune cifre erano difficili da leggere con precisione, un’onestà che apprezzo più di un numero inventato con sicurezza. La risposta è meno strutturata di altre, senza tabella riassuntiva né icone, e il confronto con il 92,8% dichiarato su OmniDocBench ricorda che su immagini degradate la precisione cala. Velocità: 18,05 token al secondo.
+
+### Test 3, generazione di codice: il ciclo massimo in un grafo (5/5)
+
+Trovare il ciclo di lunghezza massima in un grafo non orientato è un problema NP-hard, e Inkling lo dichiara subito. La soluzione usa una ricerca in profondità con ritorno sui propri passi, elimina i cicli duplicati riducendoli a una forma canonica, pota in modo intelligente espandendo solo verso vertici maggiori di quello di partenza, e restituisce sia un ciclo rappresentativo sia il numero di cicli massimi distinti. La spiegazione della complessità esponenziale è compatta e un po’ accademica, ma corretta, e chiude con le strade alternative, programmazione lineare intera, solutori a vincoli, larghezza ad albero ed euristiche. Velocità: 17,18 token al secondo.
+
+### Test 4, pianificazione multilingua: cinque giorni in Giappone (4/5)
+
+L’itinerario per un cliente francese è funzionale e ben strutturato, con un francese corretto e fluente, luoghi precisi come Senso-ji, Kinkaku-ji, Fushimi Inari, il mercato di Nishiki e Gion, cibi di strada dal taiyaki allo yakitori, dal takoyaki all’okonomiyaki, e buoni consigli sulle barriere linguistiche, dal traduttore offline alle frasi base fino alle foto dei piatti da mostrare. Il quattro nasce dai dettagli: la sezione in italiano è troppo sintetica e generica, manca l’avvertenza che il JR Pass non conviene per un solo Tokyo-Kyoto, la logistica da Narita ad Asakusa resta vaga e il francese è corretto ma meno naturale di quello di altri modelli. Velocità: 19,01 token al secondo.
+
+### Test 5, contesto lungo: le pagine giuste al primo colpo (5/5)
+
+In un documento in PDF di 20M byte, alla domanda sulla crescita della generazione video con indicazione delle pagine, Inkling ha risposto indicando le pagine 126 e 127, sezione 2.3 sull’immagine e il video, citando le figure da 2.3.10 a 2.3.12 con le percentuali di preferenza di Veo contro Meta Movie Gen, Kling v1.5, Minimax e Sora Turbo (53,8%, 49,5%, 54,5% e 58,8%), e ricordando i protagonisti del settore, da Google Veo a Runway, Luma e Kuaishou, fino all’immancabile esempio di Will Smith che mangia gli spaghetti. Dettaglio superiore ad altre risposte, struttura meno curata con un elenco puntato al posto delle sezioni con titolo. Velocità: 17,02 token al secondo.
+
+### Test 6, ragionamento spaziale: una stanza in disordine (4/5)
+
+Davanti alla foto di una stanza in disordine, il modello ha descritto con fluidità letto, cestino blu, scrivania, due librerie, porta a specchio, finestre, vestiti, scarpe, infradito, cavi e borse, proponendo una strategia di riordino logica e motivata che parte dai volumi grandi, passa al pavimento e chiude con scrivania e librerie. Mancano la categorizzazione esplicita in mobili fissi, elementi architettonici e oggetti sparsi, alcuni dettagli come moquette, forbici, comodino e tende, e l’offerta finale di un piano più dettagliato. È il test più veloce della serie, a 20,35 token al secondo.
+
+### Test 7, agente multi-step: pianificare una web app (5/5)
+
+Per la gestione delle spese familiari con due sviluppatori, Inkling ha prodotto una pianificazione più completa di quella di altri modelli: un monorepo con cartelle per interfaccia, servizio, codice condiviso, infrastruttura e documentazione, uno stack con alternative motivate per ogni scelta, otto tabelle SQL con schema completo, un’API REST dettagliata, dieci sprint con deliverable e criticità, una definizione di completamento, i rischi trasversali e la distinzione tra prima versione e sviluppi successivi. Il prezzo della completezza è una risposta lunga e meno decisa, che offre alternative invece di scegliere. Velocità: 18,48 token al secondo.
+
+### Test 8, conversazione lunga: quattro turni sulla stessa app (4,5/5)
+
+Su un’app di task management il modello ha proposto uno stack completo con alternative per i team piccoli, ha confrontato polling e WebSocket in modo qualitativo con una raccomandazione ibrida, senza però calcolare le richieste al secondo come fanno altri modelli, ha disegnato uno schema database di sei tabelle con identificatori univoci, indici e note su fusi orari e coda asincrona, per poi chiudere con un riepilogo coerente e una memoria perfetta delle scelte fatte. La scalabilità a diecimila utenti è sintetica ma corretta, con bilanciatore, canali di pubblicazione su Redis, repliche in lettura, rete di distribuzione dei contenuti e osservabilità. Considerando il 50,0% dichiarato su MultiChallenge, i quattro turni sono stati gestiti meglio del previsto. Velocità: circa 18,5 token al secondo.
+
+### Test 9, il pianificatore strategico (5/5)
+
+Nei panni del CEO di una startup con 10 milioni di dollari e un concorrente aggressivo, il modello ha costruito un piano su sei semestri con sezioni dedicate a obiettivo, prodotto, marketing, squadra, finanza e indicatori, preceduto da una premessa con principi guida e seguito da governance, rischi con relative mitigazioni e una sintesi strategica. È più formale e accademico di altri, meno incisivo, privo di frasi memorabili come quella dei dieci milioni che non sono un successo ma carburante, ma più completo su governance, rischi e metriche. Velocità: 18,28 token al secondo.
+
+### Test 10, l’analista di logica astratta (5/5)
+
+Davanti alle tre affermazioni contraddittorie su Blorpi, Zippy e Quark, Inkling le ha tradotte in logica dei predicati, ha individuato il paradosso e ha scelto di correggere la seconda in «Alcuni Zippy sono Quark», confrontando la scelta con le alternative e verificandola con un modello concreto, un dominio con un solo elemento. La formalizzazione è più rigorosa di quella di altri modelli, la soluzione è diversa ma valida, e mancano soltanto le visualizzazioni con diagrammi. Velocità: 19,12 token al secondo.
+
+## Il quadro d’insieme
+![tabella1.jpg](tabella1.jpg)
+
+La media dei voti è 4,65 su 5, con sei punteggi pieni su dieci, una mezza insufficienza di dettaglio nel test 8 e tre quattro, tutti dovuti a finiture e non a errori sostanziali. La velocità media sfiora i 18,5 token al secondo. Per dare un contesto, i modelli di taglia analoga o poco superiore provati sulla stessa macchina, come Ornith-1.5 e Gemma 4 26B, viaggiavano attorno ai 22, ma il confronto ha poco valore in senso stretto, perché cambiano taglia, quantizzazione e numero di parametri attivi. Che Inkling sia un po’ più lento è plausibile, visto che una parte dei suoi pesi viene riletta tre volte per ogni parola, un costo che la stessa pagina ufficiale include nel calcolo della velocità teorica.
+
+## Meriti, limiti, dubbi
+
+Cosa ha tenuto, nella pratica, è abbastanza chiaro. Il modello produce risposte strutturate e complete su testi tecnici, pianificazione e logica, regge conversazioni di quattro turni senza perdere il filo, gira a una velocità comoda con un ingombro di 18,1 GB e la visione funziona. Sarebbe suggestivo attribuire tutto al looping, ma con dieci prove e un solo osservatore resta un’ipotesi ragionevole e non una dimostrazione.
+
+Sulle promesse, qualche sfumatura è doverosa. La stessa tabella del produttore mostra Qwen3.8-27B davanti su Terminal Bench v2.1, AA-Briefcase, GDPVal-AA e MMMU Pro, e [Artificial Analysis](https://artificialanalysis.ai/articles/inkling-2-mini) assegna a Inkling 20 punti sul proprio indice, gli stessi di Qwen3.8-27B, collocandolo sulla frontiera tra intelligenza e parametri attivi. Una [testata secondaria](https://www.kv.by/news/1072659-kompaniya-thinking-machines-lab-vypustila-ii-model-inkling-2-mini) riporta inoltre che avrebbe generato circa il 38% di token in più rispetto a Qwen3.8-27B in modalità massima, dato da verificare ma che mette in tensione la promessa di arrivare alla risposta con meno token. Anche l’efficienza energetica, 0,703 su DGX Spark contro 0,430 di Qwen3.6-35B-A3B, 0,159 di Gemma-4-26B-A4B e 0,036 di Qwen3.5-27B, va letta con il suo contesto: la misura è dei ricercatori di Stanford che hanno ideato l’[Intelligence per Watt](https://arxiv.org/abs/2511.07885), ed è stata ottenuta con Inkling in MXFP8 e sforzo di ragionamento basso, mentre gli altri giravano in NVFP4 o INT4. Nessuno di questi dettagli smonta il risultato, ma ne ridimensiona i titoli.
+
+Restano i dubbi, che sono anche la parte più interessante. Se il looping si rivelerà una strada promettente, potremmo vedere modelli sempre più piccoli e sempre più capaci di pensare di più senza scrivere, e questo gioverebbe a chi lavora in locale e a chi non può permettersi il cloud. Chi si fida della lettura della catena di pensiero per sorvegliare i modelli, invece, potrebbe dover cambiare strumenti, e i primi dati rassicuranti arrivano da un’unica scala e da un solo laboratorio. Rilasciare i pesi, compresa la variante a giri variabili, è una scelta trasparente che permette a chiunque di verificare, e per ora è la risposta più onesta possibile a una domanda ancora aperta.
+![tabella2.jpg](tabella2.jpg)
+
+## A chi serve davvero
+
+Per sviluppatori che cercano un modello veloce e leggero per programmazione e agenti su hardware consumer, per chi vuole far girare più agenti persistenti su una macchina sola, per chi apprezza risposte formali e ben strutturate su testi tecnici e per i ricercatori interessati ai modelli ciclici, Inkling-2-Mini è un candidato serio, e la variante a giri variabili è stata pensata proprio per loro. Chi dispone di più VRAM, infine, potrà sfruttare il milione di token di contesto su documenti molto lunghi, cosa che il mio setup non permette di verificare.
+
+È meno adatto a chi cerca un assistente generalista con buona memoria enciclopedica, a chi ha bisogno di una lettura molto precisa di immagini di bassa qualità, a chi lavora con istruzioni piene di vincoli e a chi ha meno di 24 GB di memoria tra RAM e VRAM, perché la Q4\_K\_M da 18,1 GB non entrerebbe. Chi ha bisogno di più, magari, farà meglio a guardare modelli più grandi come Ornith-1.5 o Qwen3.8.
+
+Se dovessi usare un’immagine, direi un’utilitaria sportiva con un serbatoio enorme: leggera, rapida, con un motore insolito e un’autonomia potenzialmente smisurata, che nel mio caso ho tenuto a ventimila token per non superare il peso massimo della VRAM. Non è un piccolo modello generalista e non pretende di esserlo, è uno strumento specializzato su coding, agenti e ragionamento tecnico, con limiti dichiarati e un’architettura che merita di essere studiata. Per capire se il looping sia solo una buona idea per modelli piccoli o la prossima forma standard dell’intelligenza artificiale, serviranno altri test, altri hardware e, soprattutto, altri osservatori.
+
+---
+
+*Nota tecnica: i valori dei benchmark citati sono quelli dichiarati da Thinking Machines nella pagina di lancio e nella scheda tecnica, consultate il 24 novembre 2026. Le misure di velocità e i voti sono personali e riferiti alla quantizzazione Q4\_K\_M con contesto a 20.224 token.*

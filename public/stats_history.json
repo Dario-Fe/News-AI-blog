@@ -1,5 +1,5 @@
 {
-  "last_update": "2026-12-08T10:16:45.042599+00:00",
+  "last_update": "2026-12-08T11:09:55.718467+00:00",
   "portal_snapshot": {
     "total_articles": 1075,
     "articles_by_lang": {
@@ -34,8 +34,8 @@
     "video_articles_count": 215
   },
   "cumulative_history": {
-    "it/index.html": 3543,
-    "it": 1646,
+    "it/index.html": 3545,
+    "it": 1649,
     "fr": 374,
     "en": 294,
     "de": 261,
@@ -333,6 +333,7 @@
     "it/humanebench": 13,
     "it/manifesto-etico-intervista": 13,
     "it/mind-viruses": 13,
+    "it/poesia-ai-security": 13,
     "it/qwen38-27b.html": 13,
     "it/reverse-engineering.html": 13,
     "it/tml-determinism": 13,
@@ -374,7 +375,6 @@
     "it/manifesto-etico-intervista.html": 12,
     "it/monocultura-algoritmica.html": 12,
     "it/ornith-1.0": 12,
-    "it/poesia-ai-security": 12,
     "de/ai-safety-report-2026-de.html": 11,
     "de/ai-water-consumption-de.html": 11,
     "de/ars-notoria-e-ai-de.html": 11,
@@ -883,6 +883,7 @@
     "en/aisi-agente-inganno-en.html": 5,
     "en/caveman-en.html": 5,
     "en/chatgpt-ads-en": 5,
+    "en/cina-token-economy-en": 5,
     "en/claude-watermark-en": 5,
     "en/dwarfstar-antirez-en": 5,
     "en/fable5-opus5-switching-task-en": 5,
@@ -952,6 +953,7 @@
     "it/gemma4-26b": 5,
     "it/giganti-ai-bocciati-seconda-puntata": 5,
     "it/google-ai-revolution.html": 5,
+    "it/inkling-2-mini": 5,
     "it/power-sampling": 5,
     "it/programmatori-vs-ai.html": 5,
     "it/qwen35-locale-puntata1.html": 5,
@@ -993,7 +995,6 @@
     "en/ai-critiche-sutton-en": 4,
     "en/ai-video-generativa-ovi_en.html": 4,
     "en/ai-winter-en": 4,
-    "en/cina-token-economy-en": 4,
     "en/colibri-en": 4,
     "en/contributo-automazione-bacchiocchi-en.html": 4,
     "en/fable5-opus5-switching-task-en.html": 4,
@@ -1082,7 +1083,6 @@
     "it/browser-ai": 4,
     "it/chatgpt-ads": 4,
     "it/empero-qwen38-35b.html": 4,
-    "it/inkling-2-mini": 4,
     "it/kimik2.5": 4,
     "it/kv-cache-approach": 4,
     "it/meetily": 4,
@@ -1517,6 +1517,7 @@
     "fr/thank-you": 2,
     "fr/tilly-norwood-ai-actor-fr.html": 2,
     "fr/tml-determinism_fr.html": 2,
+    "fr/trm-samsung-fr": 2,
     "it/AI_Valutazione_ed_etica.html": 2,
     "it/Giganti_AI_Bocciati_seconda_puntata.html": 2,
     "it/ai-metacognition": 2,
@@ -1825,7 +1826,6 @@
     "fr/rsl-really-simple-licensing-fr.html": 1,
     "fr/timestral-fr": 1,
     "fr/token-lavoro-produttivita-fr": 1,
-    "fr/trm-samsung-fr": 1,
     "fr/webgpu-ia-browser-fr": 1,
     "it/10-regole-AI.html": 1,
     "it/AI_Creazione_Contenuti.html": 1,
@@ -17967,111 +17967,42 @@
         }
       },
       "2026-12-07": {
-        "total_views": 86,
+        "total_views": 9,
         "views_by_lang": {
-          "it": 64,
-          "en": 7,
-          "de": 11,
-          "fr": 2,
-          "es": 2
+          "it": 7,
+          "en": 1,
+          "fr": 1
         },
-        "views_by_tag": {
-          "Research": 14,
-          "Generative AI": 29,
-          "Applications": 9,
-          "Security": 4,
-          "Ethics & Society": 12,
-          "Business": 9,
-          "Training": 9,
-          "Copyright": 2,
-          "E-learning": 2
-        },
+        "views_by_tag": {},
         "top_articles": [
           {
-            "path": "it/inkling-2-mini.html",
-            "views": 6
+            "path": "it/poesia-ai-security",
+            "views": 1
+          },
+          {
+            "path": "en/cina-token-economy-en",
+            "views": 1
           },
           {
             "path": "it/inkling-2-mini",
-            "views": 4
+            "views": 1
           },
           {
-            "path": "it/colibri.html",
-            "views": 2
-          },
-          {
-            "path": "it/ai-chi-tiene-il-potere",
-            "views": 2
-          },
-          {
-            "path": "it/google-threat-intelligence.html",
+            "path": "fr/trm-samsung-fr",
             "views": 1
           }
         ],
         "detailed_views": {
-          "it/index.html": 12,
-          "it": 6,
-          "fr": 1,
-          "en": 1,
-          "de": 2,
-          "es": 1,
-          "it/colibri.html": 2,
-          "it/google-threat-intelligence.html": 1,
-          "it/rapporto-leonardo-2026-parte2.html": 1,
-          "it/kimi-k2-thinking.html": 1,
-          "it/kimik2.5.html": 1,
-          "it/guida-motori-inferenza-locale": 1,
-          "it/qwen3-tts.html": 1,
-          "it/licenziamenti-ai-2026.html": 1,
-          "it/ornith1-5": 1,
-          "it/7paper-memoria-llm.html": 1,
-          "it/ai-chi-tiene-il-potere": 2,
-          "it/power-sampling.html": 1,
-          "it/guida-motori-inferenza-locale.html": 1,
-          "it/intervista-fornaro-colibri": 1,
-          "it/orchestrator.html": 1,
-          "en/freebuff-en": 1,
-          "en/newsletter": 1,
-          "it/ai-chi-tiene-il-potere.html": 1,
-          "it/robot-tax-sanders": 1,
-          "de/slm-2026-de.html": 1,
-          "en/qwen38-27b-en": 1,
-          "de/10-regole-ai-de": 1,
-          "it/reverse-engineering.html": 1,
-          "it/token-lavoro-produttivita.html": 1,
-          "it/ornith-1.0": 1,
-          "de/ai-safety-report-2026-de.html": 1,
-          "en/llm-wiki-autocostruita-en.html": 1,
-          "it/guida-agenti-ai-azienda.html": 1,
-          "it/ia-a-scuola": 1,
-          "it/qwen38-cohere.html": 1,
-          "de/dspark-de.html": 1,
-          "it/deepseek-mhc": 1,
-          "it/ia-a-scuola.html": 1,
-          "en/grief-tech-en": 1,
-          "it/diffusion-vs-autoregressive": 1,
-          "it/inkling-2-mini.html": 6,
-          "it/autoresearch-karpathy": 1,
-          "it/gemma4-26b": 1,
-          "de/freebuff-de": 1,
-          "it/inkling-2-mini": 4,
-          "de/ai-metacognition-de.html": 1,
-          "de/pagedattention-radixattention-de": 1,
-          "en/7paper-memoria-llm-en": 1,
-          "fr/pagedattention-radixattention-fr": 1,
-          "it/loop-engineering": 1,
-          "de/7paper-memoria-llm-de": 1,
-          "fr/ornith1-5-fr": 1,
-          "de/agenti-50-dollari-intrusione-de": 1,
-          "de/ai-supply-chain-sostenibile-de": 1,
-          "de/mind-viruses-de": 1,
-          "en/manifesto-etico-intervista-en.html": 1,
-          "es/guida-quantizzazioni-es": 1,
-          "es/rsi-ia-che-costruisce-ia-es": 1
+          "it/index.html": 2,
+          "it": 3,
+          "it/poesia-ai-security": 1,
+          "en/cina-token-economy-en": 1,
+          "it/inkling-2-mini": 1,
+          "fr/trm-samsung-fr": 1
         },
-        "counter_total": 22075,
-        "window_start": "2026-12-07T08:48:28.006946+00:00",
-        "window_end": "2026-12-08T10:16:45.042599+00:00",
+        "counter_total": 22084,
+        "window_start": "2026-12-08T10:16:45.042599+00:00",
+        "window_end": "2026-12-08T11:09:55.718467+00:00",
         "data_quality": {
           "lost_views": 0,
           "regressions": [],
@@ -18097,9 +18028,9 @@
           ],
           "twin_baseline": [],
           "suspicious_new_paths": [],
-          "counter_before": 21989,
-          "counter_after": 22075,
-          "net_change": 86,
+          "counter_before": 22075,
+          "counter_after": 22084,
+          "net_change": 9,
           "warnings": [
             "2 path gemelli con slash finale conservati come chiavi separate (0 visite cumulate): prima del fix il gemello veniva sovrascritto da path.strip(\"/\") e il suo totale spariva dallo snapshot (offset costante rispetto a /stats)."
           ]
@@ -18438,25 +18369,25 @@
         "counter_total": 21613
       },
       "2026-12": {
-        "total_views": 416,
+        "total_views": 339,
         "views_by_lang": {
-          "it": 268,
-          "en": 61,
-          "fr": 24,
-          "de": 41,
-          "es": 22
+          "it": 211,
+          "en": 55,
+          "fr": 23,
+          "de": 30,
+          "es": 20
         },
         "views_by_tag": {
-          "Research": 41,
-          "Generative AI": 69,
-          "Applications": 18,
-          "Copyright": 4,
-          "Ethics & Society": 48,
-          "Security": 20,
-          "Business": 25,
-          "Training": 23,
+          "Research": 27,
+          "Generative AI": 40,
+          "Applications": 9,
+          "Copyright": 2,
+          "Ethics & Society": 36,
+          "Security": 16,
+          "Business": 16,
+          "Training": 14,
           "Startups": 4,
-          "E-learning": 14
+          "E-learning": 12
         },
         "top_articles": [
           {
@@ -18469,69 +18400,69 @@
           },
           {
             "path": "it/ia-a-scuola",
-            "views": 10
-          },
-          {
-            "path": "it/ia-a-scuola.html",
             "views": 9
           },
           {
-            "path": "it/ai-chi-tiene-il-potere",
-            "views": 6
+            "path": "it/ia-a-scuola.html",
+            "views": 8
           },
           {
             "path": "en/diffusion-vs-autoregressive-en.html",
             "views": 6
           },
           {
-            "path": "it/inkling-2-mini.html",
-            "views": 6
+            "path": "it/ai-chi-tiene-il-potere",
+            "views": 4
           },
           {
             "path": "en/malattie-mentali-ai-en.html",
             "views": 4
           },
           {
-            "path": "it/inkling-2-mini",
-            "views": 4
-          },
-          {
             "path": "en/robotica-2025-en.html",
             "views": 3
+          },
+          {
+            "path": "it/ai-musica-copyright",
+            "views": 2
+          },
+          {
+            "path": "it/rsi-ia-che-costruisce-ia.html",
+            "views": 2
           }
         ],
         "dropped_views": 0,
-        "counter_total": 22075
+        "counter_total": 22084
       }
     },
     "yearly": {
       "2026": {
-        "total_views": 11481,
+        "total_views": 11404,
         "views_by_lang": {
-          "it": 6361,
-          "en": 1785,
-          "de": 1121,
-          "fr": 1101,
-          "es": 1113
+          "it": 6304,
+          "en": 1779,
+          "de": 1110,
+          "fr": 1100,
+          "es": 1111
         },
         "views_by_tag": {
-          "Generative AI": 4507,
-          "Applications": 2072,
-          "Security": 1209,
-          "Research": 2206,
-          "Ethics & Society": 2974,
-          "Training": 1194,
-          "Business": 1867,
-          "Copyright": 188,
+          "Generative AI": 4478,
+          "Applications": 2063,
+          "Security": 1205,
+          "Research": 2192,
+          "Ethics & Society": 2962,
+          "Training": 1185,
+          "Business": 1858,
+          "Copyright": 186,
           "Startups": 398,
-          "E-learning": 278
+          "E-learning": 276
         },
         "dropped_views": 0,
-        "counter_total": 22075
+        "counter_total": 22084
       }
     }
   },
-  "cumulative_total": 22075,
-  "previous_cumulative_total": 21989,
+  "cumulative_total": 22084,
+  "previous_cumulative_total": 22075,
   "dropped_writes_by_day": {}
 }

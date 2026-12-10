@@ -1,5 +1,5 @@
 {
-  "last_update": "2026-12-10T12:13:44.053426+00:00",
+  "last_update": "2026-12-10T14:46:20.285550+00:00",
   "portal_snapshot": {
     "total_articles": 1080,
     "articles_by_lang": {
@@ -34,7 +34,7 @@
     "video_articles_count": 216
   },
   "cumulative_history": {
-    "it/index.html": 3685,
+    "it/index.html": 3689,
     "it": 1669,
     "fr": 375,
     "en": 296,
@@ -49,8 +49,8 @@
     "en/grief-tech-en.html": 85,
     "it/agent-hospital.html": 81,
     "it/authors/dario-ferrero": 81,
+    "it/ai-musica-copyright": 73,
     "it/memvid-ai-memory": 73,
-    "it/ai-musica-copyright": 72,
     "en/ai-epanortosi-en": 66,
     "it/google-threat-intelligence.html": 63,
     "it/anthropic-hacker.html": 62,
@@ -135,6 +135,7 @@
     "it/pentagono-anthropic-openai.html": 32,
     "it/qwen38-27b": 32,
     "en/amodei-intervista-parte2-en.html": 31,
+    "en/cyborg-centauri-automi-en": 31,
     "it/ai-water-consumption.html": 31,
     "it/amazon-down.html": 31,
     "it/caveman.html": 31,
@@ -143,7 +144,6 @@
     "it/prompt-injection-camel.html": 31,
     "it/strumenti-oracoli-caso-deloitte.html": 31,
     "it/switching-task.html": 31,
-    "en/cyborg-centauri-automi-en": 30,
     "it/ai-epanortosi.html": 30,
     "it/amodei-intervista-parte2.html": 30,
     "it/cina-universita.html": 30,
@@ -1744,6 +1744,7 @@
     "es/iceberg-index-es.html": 1,
     "es/intervista-ricco-ai_es.html": 1,
     "es/jacobian-lens-es": 1,
+    "es/lfm2-5-24b-a2b-es": 1,
     "es/lfm2-5-24b-a2b-es.html": 1,
     "es/loop-engineering-es": 1,
     "es/magnifica-humanitas-es": 1,
@@ -1829,6 +1830,7 @@
     "fr/muse-glimmer30b-fr": 1,
     "fr/omnivoice-studio-fr": 1,
     "fr/onu-report-2026-fr.html": 1,
+    "fr/orchestrator-fr": 1,
     "fr/papalini-interview2-fr": 1,
     "fr/programmatori-vs-ai-fr.html": 1,
     "fr/programmers-vs-ai-fr": 1,
@@ -18193,99 +18195,42 @@
         }
       },
       "2026-12-09": {
-        "total_views": 146,
+        "total_views": 8,
         "views_by_lang": {
-          "it": 115,
-          "en": 10,
-          "fr": 5,
-          "de": 7,
-          "es": 9
+          "it": 5,
+          "en": 1,
+          "es": 1,
+          "fr": 1
         },
-        "views_by_tag": {
-          "Research": 10,
-          "Generative AI": 15,
-          "Training": 10,
-          "Applications": 6,
-          "Business": 4,
-          "Ethics & Society": 9,
-          "Security": 2,
-          "Startups": 3
-        },
+        "views_by_tag": {},
         "top_articles": [
           {
-            "path": "it/rsi-ia-che-costruisce-ia",
-            "views": 4
+            "path": "it/ai-musica-copyright",
+            "views": 1
           },
           {
-            "path": "it/inkling-2-mini",
-            "views": 4
+            "path": "en/cyborg-centauri-automi-en",
+            "views": 1
           },
           {
-            "path": "it/ia-a-scuola",
-            "views": 4
+            "path": "es/lfm2-5-24b-a2b-es",
+            "views": 1
           },
           {
-            "path": "it/tml-determinism.html",
-            "views": 3
-          },
-          {
-            "path": "en/amodei-intervista-parte2-en",
-            "views": 3
+            "path": "fr/orchestrator-fr",
+            "views": 1
           }
         ],
         "detailed_views": {
-          "it/index.html": 74,
-          "it": 7,
-          "de": 1,
-          "it/thank-you": 2,
-          "it/authors/dario-ferrero": 1,
-          "it/metodo-editoriale": 1,
-          "en/ai-epanortosi-en.html": 1,
-          "it/gemma4-12b-q8.html": 1,
-          "it/mistral-devstral.html": 1,
-          "it/ai-epanortosi.html": 1,
-          "it/slm-2026.html": 1,
-          "it/browser-ai.html": 1,
-          "it/rsi-ia-che-costruisce-ia": 4,
-          "it/inkling-2-mini": 4,
-          "en/memoria-agenti-ai-guida-en": 1,
-          "it/machine learning, deep learning e algoritmi generativi": 1,
-          "it/7paper-memoria-llm": 1,
-          "fr/stanford-ai-index-2026-fr": 1,
-          "it/ia-a-scuola": 4,
-          "fr/ai-bournout-fr.html": 1,
-          "it/tml-determinism.html": 3,
-          "en/diffusion-vs-autoregressive-en": 1,
-          "it/qwen3.5-locale-puntata1": 1,
-          "de/deepseek-mhc-de.html": 1,
-          "en/amodei-intervista-parte2-en": 3,
-          "en/engram-en": 1,
-          "it/l'intelligenza artificiale - un viaggio nella tecnologia che sta ridefinendo il nostro mondo": 1,
-          "en/aisi-benchmark-en.html": 1,
-          "es/guida-motori-inferenza-locale-es.html": 2,
-          "it/ai-storici.html": 2,
-          "de/ornith1-5-de": 1,
-          "es/ai-slop-entropia-es.html": 1,
-          "es/guida-motori-inferenza-locale-es": 2,
-          "it/ai-storici": 3,
-          "de/agente-attacco-gym-de.html": 1,
-          "es/cina-token-economy-es.html": 1,
-          "es/privacy": 1,
-          "fr/llm-knowledge-base-fr": 1,
-          "de/cyborg-centauri-automi-de": 1,
-          "es/project-glasswing-mythos-es": 1,
-          "de/fideuram-de": 1,
-          "de/lfm2-5-24b-a2b-de": 1,
-          "de/token-lavoro-produttivita-de": 1,
-          "en/manifesto-etico-intervista-en": 1,
-          "en/reverse-engineering-en": 1,
-          "fr/ai-chi-tiene-il-potere-fr": 1,
-          "fr/aisi-agente-inganno-fr": 1,
-          "es/ia-a-scuola-es": 1
+          "it/index.html": 4,
+          "it/ai-musica-copyright": 1,
+          "en/cyborg-centauri-automi-en": 1,
+          "es/lfm2-5-24b-a2b-es": 1,
+          "fr/orchestrator-fr": 1
         },
-        "counter_total": 22449,
-        "window_start": "2026-12-09T11:52:58.300282+00:00",
-        "window_end": "2026-12-10T12:13:44.053426+00:00",
+        "counter_total": 22457,
+        "window_start": "2026-12-10T12:13:44.053426+00:00",
+        "window_end": "2026-12-10T14:46:20.285550+00:00",
         "data_quality": {
           "lost_views": 0,
           "regressions": [],
@@ -18311,9 +18256,9 @@
           ],
           "twin_baseline": [],
           "suspicious_new_paths": [],
-          "counter_before": 22303,
-          "counter_after": 22449,
-          "net_change": 146,
+          "counter_before": 22449,
+          "counter_after": 22457,
+          "net_change": 8,
           "warnings": [
             "2 path gemelli con slash finale conservati come chiavi separate (0 visite cumulate): prima del fix il gemello veniva sovrascritto da path.strip(\"/\") e il suo totale spariva dallo snapshot (offset costante rispetto a /stats)."
           ]
@@ -18652,50 +18597,42 @@
         "counter_total": 21613
       },
       "2026-12": {
-        "total_views": 608,
+        "total_views": 470,
         "views_by_lang": {
-          "it": 445,
-          "en": 67,
-          "fr": 28,
-          "de": 37,
-          "es": 31
+          "it": 335,
+          "en": 58,
+          "fr": 24,
+          "de": 30,
+          "es": 23
         },
         "views_by_tag": {
-          "Research": 61,
-          "Generative AI": 93,
-          "Applications": 45,
+          "Research": 51,
+          "Generative AI": 78,
+          "Applications": 39,
           "Copyright": 2,
-          "Ethics & Society": 59,
-          "Security": 27,
-          "Business": 25,
-          "Training": 39,
-          "Startups": 7,
+          "Ethics & Society": 50,
+          "Security": 25,
+          "Business": 21,
+          "Training": 29,
+          "Startups": 4,
           "E-learning": 15
         },
         "top_articles": [
           {
             "path": "it/rsi-ia-che-costruisce-ia",
-            "views": 18
-          },
-          {
-            "path": "it/ia-a-scuola",
-            "views": 13
+            "views": 14
           },
           {
             "path": "it/orchestrator",
             "views": 11
           },
           {
+            "path": "it/ia-a-scuola",
+            "views": 9
+          },
+          {
             "path": "it/ia-a-scuola.html",
             "views": 8
-          },
-          {
-            "path": "it/ai-storici.html",
-            "views": 8
-          },
-          {
-            "path": "it/ai-storici",
-            "views": 7
           },
           {
             "path": "it/ai-chi-tiene-il-potere",
@@ -18706,46 +18643,54 @@
             "views": 6
           },
           {
-            "path": "it/inkling-2-mini",
+            "path": "it/ai-storici.html",
             "views": 6
           },
           {
             "path": "it/guida-agenti-ai-azienda",
             "views": 4
+          },
+          {
+            "path": "en/malattie-mentali-ai-en.html",
+            "views": 4
+          },
+          {
+            "path": "it/ai-storici",
+            "views": 4
           }
         ],
         "dropped_views": 0,
-        "counter_total": 22449
+        "counter_total": 22457
       }
     },
     "yearly": {
       "2026": {
-        "total_views": 11673,
+        "total_views": 11535,
         "views_by_lang": {
-          "it": 6538,
-          "en": 1791,
-          "de": 1117,
-          "fr": 1105,
-          "es": 1122
+          "it": 6428,
+          "en": 1782,
+          "de": 1110,
+          "fr": 1101,
+          "es": 1114
         },
         "views_by_tag": {
-          "Generative AI": 4531,
-          "Applications": 2099,
-          "Security": 1216,
-          "Research": 2226,
-          "Ethics & Society": 2985,
-          "Training": 1210,
-          "Business": 1867,
+          "Generative AI": 4516,
+          "Applications": 2093,
+          "Security": 1214,
+          "Research": 2216,
+          "Ethics & Society": 2976,
+          "Training": 1200,
+          "Business": 1863,
           "Copyright": 186,
-          "Startups": 401,
+          "Startups": 398,
           "E-learning": 279
         },
         "dropped_views": 0,
-        "counter_total": 22449
+        "counter_total": 22457
       }
     }
   },
-  "cumulative_total": 22449,
-  "previous_cumulative_total": 22303,
+  "cumulative_total": 22457,
+  "previous_cumulative_total": 22449,
   "dropped_writes_by_day": {}
 }
